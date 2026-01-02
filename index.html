@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CFI Pro | Premium Executive CV Builder</title>
+    <meta name="description"
+        content="Build a high-impact, professional CV tailored for executive leadership with 20+ years of experience.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-gem"></i></div>
+                <div class="logo-text">
+                    <span class="brand">CFI</span>
+                    <span class="pro">EXECUTIVE</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-section="personal">
+                    <i class="fas fa-user-tie"></i>
+                    <span>Personal Info</span>
+                </button>
+                <button class="nav-btn" data-section="experience">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Experience</span>
+                </button>
+                <button class="nav-btn" data-section="education">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Education</span>
+                </button>
+                <button class="nav-btn" data-section="skills">
+                    <i class="fas fa-bolt"></i>
+                    <span>Expertise</span>
+                </button>
+                <button class="nav-btn" data-section="hobbies">
+                    <i class="fas fa-feather"></i>
+                    <span>Interests</span>
+                </button>
+                <button class="nav-btn" data-section="documents">
+                    <i class="fas fa-paperclip"></i>
+                    <span>Portfolio</span>
+                </button>
+                <button class="nav-btn" data-section="design">
+                    <i class="fas fa-magic"></i>
+                    <span>Executive Style</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-actions">
+                <div class="theme-switcher">
+                    <button id="theme-toggle" class="ctrl-btn">
+                        <i class="fas fa-moon"></i>
+                        <span>Dark mode</span>
+                    </button>
+                    <button id="lang-toggle" class="ctrl-btn">
+                        <span>AR (English)</span>
+                    </button>
+                </div>
+                <button id="download-pdf" class="btn-primary full-width">
+                    <i class="fas fa-file-export"></i>
+                    <span>Export Executive CV</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-workspace">
+            <!-- Editor Column -->
+            <section class="editor-column">
+                <div class="editor-header">
+                    <h2 id="section-title">Personal Metadata</h2>
+                    <p id="section-description">Craft your core identity and value proposition.</p>
+                </div>
+
+                <div class="scroll-canvas">
+                    <!-- Form Sections -->
+                    <div class="form-section active" id="personal-form">
+                        <div class="photo-upload-zone">
+                            <div class="photo-preview-circle" id="photo-dropzone">
+                                <img id="cv-photo-preview" src="assets/placeholder-user.png" alt="Profile">
+                                <div class="upload-overlay"><i class="fas fa-camera"></i></div>
+                                <input type="file" id="photo-input" accept="image/*" hidden>
+                            </div>
+                            <div class="photo-info">
+                                <h3>Executive Portrait</h3>
+                                <p>Upload a high-resolution professional image.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label>Full Name</label>
+                                <input type="text" id="full-name" placeholder="Sir Alexander Sterling"
+                                    class="executive-input">
+                            </div>
+                            <div class="input-group">
+                                <label>Current Title</label>
+                                <input type="text" id="job-title" placeholder="Chief Strategy Officer"
+                                    class="executive-input">
+                            </div>
+                            <div class="input-group">
+                                <label>Direct Contact</label>
+                                <input type="email" id="email" placeholder="alexander@executive.com"
+                                    class="executive-input">
+                            </div>
+                            <div class="input-group">
+                                <label>Secure Line</label>
+                                <input type="tel" id="phone" placeholder="+44 20 7946 0012" class="executive-input">
+                            </div>
+                            <div class="input-group full-width">
+                                <label>Global Presence (Location)</label>
+                                <input type="text" id="location" placeholder="London | Dubai | New York"
+                                    class="executive-input">
+                            </div>
+                            <div class="input-group full-width">
+                                <div class="label-row">
+                                    <label>Executive Summary</label>
+                                    <button id="refine-summary" class="mini-btn"><i
+                                            class="fas fa-wand-magic-sparkles"></i> AI Refine</button>
+                                </div>
+                                <textarea id="summary" placeholder="Describe your 20+ years of impact..."
+                                    class="executive-textarea"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section" id="experience-form">
+                        <div class="section-actions">
+                            <button class="btn-add add-item" data-type="experience"><i class="fas fa-plus"></i> Add
+                                Milestone</button>
+                        </div>
+                        <div id="experience-list" class="dynamic-stack"></div>
+                    </div>
+
+                    <div class="form-section" id="education-form">
+                        <div class="section-actions">
+                            <button class="btn-add add-item" data-type="education"><i class="fas fa-plus"></i> Add
+                                Credentials</button>
+                        </div>
+                        <div id="education-list" class="dynamic-stack"></div>
+                    </div>
+
+                    <div class="form-section" id="skills-form">
+                        <div class="section-actions">
+                            <button class="btn-add add-item" data-type="skill"><i class="fas fa-plus"></i> Add
+                                Expertise</button>
+                        </div>
+                        <div id="skills-list" class="dynamic-stack"></div>
+                    </div>
+
+                    <div class="form-section" id="hobbies-form">
+                        <div class="section-actions">
+                            <button class="btn-add add-item" data-type="hobby"><i class="fas fa-plus"></i> Add
+                                Multi-Interest</button>
+                        </div>
+                        <div id="hobbies-list" class="dynamic-grid-flow"></div>
+                    </div>
+
+                    <div class="form-section" id="documents-form">
+                        <div class="section-actions">
+                            <button class="btn-add add-item" data-type="document"><i class="fas fa-upload"></i> Attach
+                                Portfolio</button>
+                        </div>
+                        <div id="documents-list" class="dynamic-stack"></div>
+                    </div>
+
+                    <div class="form-section" id="design-form">
+                        <div class="design-customizer">
+                            <div class="custom-group">
+                                <label>Heritage Template</label>
+                                <div class="template-grid">
+                                    <button class="tpl-btn active" data-tpl="executive">
+                                        <div class="tpl-thumb tpl-exec"></div>
+                                        <span>Legacy</span>
+                                    </button>
+                                    <button class="tpl-btn" data-tpl="modern">
+                                        <div class="tpl-thumb tpl-modern"></div>
+                                        <span>Corporate</span>
+                                    </button>
+                                    <button class="tpl-btn" data-tpl="creative">
+                                        <div class="tpl-thumb tpl-creative"></div>
+                                        <span>Visionary</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="custom-group">
+                                <label>Signature Palette</label>
+                                <div class="color-swatches">
+                                    <button class="swatch active" style="background:#2d3436"
+                                        data-color="#2d3436"></button>
+                                    <button class="swatch" style="background:#0984e3" data-color="#0984e3"></button>
+                                    <button class="swatch" style="background:#6c5ce7" data-color="#6c5ce7"></button>
+                                    <button class="swatch" style="background:#00b894" data-color="#00b894"></button>
+                                    <input type="color" id="custom-color" class="swatch-picker">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Preview Column -->
+            <section class="preview-column">
+                <div class="preview-header">
+                    <div class="preview-title">Live Artifact</div>
+                    <div class="preview-controls">
+                        <button id="zoom-out" class="mini-btn"><i class="fas fa-minus"></i></button>
+                        <span id="zoom-level">100%</span>
+                        <button id="zoom-in" class="mini-btn"><i class="fas fa-plus"></i></button>
+                        <button id="print-cv" class="mini-btn"><i class="fas fa-print"></i></button>
+                    </div>
+                </div>
+                <div class="cv-viewport" id="viewport">
+                    <div id="cv-preview" class="cv-document">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Templates for Dynamic Content -->
+    <template id="item-template">
+        <div class="dynamic-item">
+            <button class="delete-item"><i class="fas fa-times"></i></button>
+            <div class="item-fields"></div>
+        </div>
+    </template>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
